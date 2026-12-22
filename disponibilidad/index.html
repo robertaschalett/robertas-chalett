@@ -368,7 +368,41 @@
         .day, .unit-switch button { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
       }
     </style>
-  </head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="tema-roberta-disponibilidad">
+/* Tema visual de la página de Roberta: verde #7AB730, oscuro #212121, tipografía Poppins.
+   Se aplica SOLO a la copia de disponibilidad publicada en GitHub (la incrustada en package.html). */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f2f6ec; --ink:#212121; --muted:#5c6656;
+  --line:#dde5d2; --pine:#7AB730; --pine-2:#679c28; --pine-ink:#ffffff; --clay:#679c28;
+  --occupied-bg:#f3ecd9; --occupied-ink:#8a6d3b; --free-dot:#7AB730;
+  --selected-bg:#679c28; --selected-ink:#ffffff; --range-bg:#eef6e3; --past-ink:#a7b3a6;
+  --wa:#128c4a; --wa-ink:#ffffff; --shadow:0 10px 28px rgba(33,33,33,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#ffffff; --surface:#ffffff; --surface-2:#f2f6ec; --ink:#212121; --muted:#5c6656;
+    --line:#dde5d2; --pine:#7AB730; --pine-2:#679c28; --pine-ink:#ffffff; --clay:#679c28;
+    --occupied-bg:#f3ecd9; --occupied-ink:#8a6d3b; --free-dot:#7AB730;
+    --selected-bg:#679c28; --selected-ink:#ffffff; --range-bg:#eef6e3; --past-ink:#a7b3a6;
+    --wa:#128c4a; --shadow:0 10px 28px rgba(33,33,33,.10);
+  }
+}
+body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Poppins",sans-serif}
+header{background:#212121;color:#ffffff}
+.kicker{color:#7AB730}
+.lede{color:#e8e8e8}
+.updated{border-color:rgba(255,255,255,.35)}
+.updated::before{background:#7AB730}
+.unit-switch button[aria-pressed="true"]{background:#7AB730;color:#ffffff}
+@media (prefers-color-scheme:dark){
+  .unit-switch button[aria-pressed="true"]{background:#7AB730;color:#ffffff}
+  .hint strong{color:#679c28}
+}
+</style>
+</head>
   <body>
     <header>
       <div class="header-inner">
