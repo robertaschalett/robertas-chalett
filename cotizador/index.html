@@ -83,6 +83,10 @@
         margin: 16px 0 4px; color: var(--ink);
       }
 
+      .guest-data { margin-top: 14px; }
+      .guest-data .step-label { margin-top: 0; }
+      .fields-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
       .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
       .chip {
         display: inline-flex; align-items: center; gap: 7px;
@@ -321,21 +325,22 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
   <body>
     <div class="wrap">
       <h1 class="page-title">Cotiza tu estancia en Roberta's Chalett</h1>
+      <section class="card guest-data" aria-label="Tus datos">
+        <span class="step-label">Tus datos</span>
+        <div class="fields-stack">
+          <div class="field">
+            <label for="guest-name">Nombre</label>
+            <input id="guest-name" type="text" autocomplete="name" placeholder="Tu nombre" />
+          </div>
+          <div class="field">
+            <label for="guest-phone">Teléfono celular</label>
+            <input id="guest-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 0000 0000" />
+          </div>
+        </div>
+      </section>
       <div class="grid">
         <!-- ============ FORM ============ -->
         <section class="card" aria-label="Datos de la cotización">
-          <span class="step-label">Tus datos</span>
-          <div class="fields">
-            <div class="field">
-              <label for="guest-name">Nombre</label>
-              <input id="guest-name" type="text" autocomplete="name" placeholder="Tu nombre" />
-            </div>
-            <div class="field">
-              <label for="guest-phone">Teléfono celular</label>
-              <input id="guest-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 0000 0000" />
-            </div>
-          </div>
-
           <span class="step-label" id="lbl-unit">1 · ¿Qué cabaña?</span>
           <div class="units" role="radiogroup" aria-labelledby="lbl-unit">
             <label class="unit" data-unit="suite">
