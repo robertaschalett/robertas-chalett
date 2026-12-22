@@ -27,7 +27,7 @@
 
     <!-- Estilos personalizados para Cotizador y Calendario -->
     <style>
-        /* ===== ESTILOS PARA LA CALCULADORA Y CALENDARIO ===== */
+        /* ===== ESTILOS PARA EL CALENDARIO ===== */
         .feature-card {
             background: white;
             border-radius: 10px;
@@ -59,112 +59,6 @@
         .feature-header i {
             font-size: 1.8rem;
             margin-right: 10px;
-        }
-        
-        .calculator-form .form-group label {
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 8px;
-            display: block;
-        }
-        
-        .calculator-form .form-control, 
-        .calculator-form .form-select {
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 12px 15px;
-            font-size: 1rem;
-            transition: all 0.3s;
-        }
-        
-        .calculator-form .form-control:focus, 
-        .calculator-form .form-select:focus {
-            border-color: #79b52f;
-            box-shadow: 0 0 0 0.2rem rgba(121, 181, 47, 0.25);
-        }
-        
-        .capacity-box {
-            background-color: #f8f9fa;
-            border-left: 4px solid #79b52f;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        .capacity-box h5 {
-            color: #333;
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-        }
-        
-        .btn-calculate {
-            background: linear-gradient(135deg, #79b52f 0%, #5a8e22 100%);
-            color: white;
-            border: none;
-            padding: 15px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 8px;
-            width: 100%;
-            transition: all 0.3s;
-            margin-top: 10px;
-        }
-        
-        .btn-calculate:hover {
-            background: linear-gradient(135deg, #5a8e22 0%, #4a7a1c 100%);
-            color: white;
-            transform: translateY(-2px);
-        }
-        
-        .result-box {
-            display: none;
-            background-color: #f8f9fa;
-            border: 2px dashed #79b52f;
-            border-radius: 10px;
-            padding: 25px;
-            margin-top: 25px;
-            animation: fadeIn 0.5s;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        .result-title {
-            color: #79b52f;
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            text-align: center;
-            font-weight: 600;
-        }
-        
-        .result-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        
-        .result-item.total {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #333;
-            border-top: 2px solid #79b52f;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-bottom: none;
-        }
-        
-        .error-message {
-            background-color: rgba(220, 53, 69, 0.1);
-            color: #dc3545;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border-left: 4px solid #dc3545;
-            display: none;
         }
         
         /* Estilos para pestañas del calendario */
@@ -671,7 +565,6 @@
             alert('Gracias por tu reserva. Serás contactado pronto por WhatsApp.');
         }
 
-        // ===== FUNCIONES PARA LA CALCULADORA =====
         // Establecer año actual en el footer (si es necesario)
         document.addEventListener('DOMContentLoaded', function() {
             // ===== FUNCIONES PARA EL WIDGET DE WHATSAPP =====
