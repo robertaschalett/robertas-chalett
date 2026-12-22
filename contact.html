@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>TRAVELER - Free Travel Website Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-light pt-3 d-none d-lg-block">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 text-center text-lg-left mb-2 mb-lg-0">
+                    <div class="d-inline-flex align-items-center">
+                        <p><i class="fa fa-envelope mr-2"></i>gorr720828@gmail.com</p>
+                        <p class="text-body px-3">|</p>
+                        <p><i class="fa fa-phone-alt mr-2"></i>+52 55 1139 3996 (Edith) · +52 55 5902 4785 (Roberto)</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center text-lg-right">
+                    <div class="d-inline-flex align-items-center">
+                        <a class="text-primary px-3" href="https://www.facebook.com/robertogomezrobles" target="_BLANK">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a class="text-primary px-3" href="https://www.airbnb.mx/rooms/44634092?search_mode=regular_search&adults=1&check_in=2025-03-23&check_out=2025-03-28&children=0&infants=0&source_impression_id=p3_1742498719_P3m6G-9Hez8qjTl7&previous_page_section_name=1000&heroPhotoId=1497662556" target="_BLANK">
+                            <i class="fab fa-airbnb"></i>
+                        </a>
+                    
+                        <a class="text-primary px-3" href="https://wa.me/525559024785" target="_BLANK">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a class="text-primary px-3" href="https://www.instagram.com/rentacabana_robertas_zacatlan?igsh=MTA4d3JndzdieWtheA==" target="_BLANK">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0">
+        <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
+            <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
+                <a href="" class="navbar-brand">
+                    <h1 class="m-0 text-primary"><span class="text-dark">Roberta</span>'s</h1>
+                </a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                        <a href="index.html" class="nav-item nav-link">Inicio</a>
+                        <a href="about.html" class="nav-item nav-link">Nosotros</a>
+                        <a href="service.html" class="nav-item nav-link">Servicos</a>
+                        <a href="package.html" class="nav-item nav-link">Calculadora & Disponibilidad</a>
+                        
+                        <a href="contact.html" class="nav-item nav-link active">Contacto</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Header Start -->
+    <div class="container-fluid page-header">
+        <div class="container">
+            <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+                <h3 class="display-4 text-white text-uppercase">Contacto</h3>
+                <div class="d-inline-flex text-white">
+                    <p class="m-0 text-uppercase"><a class="text-white" href="">Inicio</a></p>
+                    <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                    <p class="m-0 text-uppercase">Contacto</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+
+    <!-- Booking Start -->
+    
+    <!-- Booking Start -->
+<div class="container-fluid booking mt-5 pb-5">
+    <div class="container pb-5">
+        <div class="bg-light shadow rounded-lg" style="padding: 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.1)!important;">
+            <form id="reservaForm" onsubmit="enviarWhatsApp(event)">
+                <div class="row align-items-center">
+                    <!-- Primera fila de campos -->
+                    <div class="col-md-12 mb-4">
+                        <div class="row">
+                            <!-- Nombre completo -->
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label for="nombreCliente" class="form-label text-primary mb-1">Nombre completo</label>
+                                <input type="text" class="form-control p-3 border-primary" id="nombreCliente" placeholder="Ej: Juan Pérez" required
+                                       style="border-radius: 8px; border: 1px solid #ced4da; transition: all 0.3s;">
+                            </div>
+                            
+                            <!-- Teléfono -->
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label for="telefonoCliente" class="form-label text-primary mb-1">Teléfono celular</label>
+                                <input type="tel" class="form-control p-3 border-primary" id="telefonoCliente" placeholder="Ej: 55 1234 5678" required
+                                       style="border-radius: 8px; border: 1px solid #ced4da; transition: all 0.3s;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Segunda fila de campos -->
+                    <div class="col-md-12">
+                        <div class="row">
+                            <!-- Cabaña -->
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <label for="cabana" class="form-label text-primary mb-1">Cabaña</label>
+                                <select class="form-select p-3 border-primary" id="cabana" required
+                                        style="border-radius: 8px; border: 1px solid #ced4da; height: auto; transition: all 0.3s;">
+                                    <option value="" selected disabled>Seleccione una opción</option>
+                                    <option value="Roberta's Chalett">Roberta's Chalett</option>
+                                    <option value="La Suite de Roberta's Chalet">La Suite de Roberta's Chalet</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Check-in -->
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <label for="checkin" class="form-label text-primary mb-1">Check-in</label>
+                                <div class="date" id="date1" data-target-input="nearest">
+                                    <input type="text" class="form-control p-3 datetimepicker-input border-primary" id="checkin" 
+                                           placeholder="Fecha de entrada" data-target="#date1" data-toggle="datetimepicker" required
+                                           style="border-radius: 8px; border: 1px solid #ced4da; transition: all 0.3s;">
+                                </div>
+                            </div>
+                            
+                            <!-- Check-out -->
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <label for="checkout" class="form-label text-primary mb-1">Check-out</label>
+                                <div class="date" id="date2" data-target-input="nearest">
+                                    <input type="text" class="form-control p-3 datetimepicker-input border-primary" id="checkout" 
+                                           placeholder="Fecha de salida" data-target="#date2" data-toggle="datetimepicker" required
+                                           style="border-radius: 8px; border: 1px solid #ced4da; transition: all 0.3s;">
+                                </div>
+                            </div>
+                            
+                            <!-- Cantidad de personas -->
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <label for="cantidad" class="form-label text-primary mb-1">Personas</label>
+                                <select class="form-select p-3 border-primary" id="cantidad" required
+                                        style="border-radius: 8px; border: 1px solid #ced4da; height: auto; transition: all 0.3s;">
+                                    <option value="" selected disabled>Seleccione</option>
+                                    <option value="1">1 persona</option>
+                                    <option value="2">2 personas</option>
+                                    <option value="3">3 personas</option>
+                                    <option value="4">4 personas</option>
+                                    <option value="5">5 personas</option>
+                                    <option value="6">6 personas</option>
+                                    <option value="7">7 personas</option>
+                                    <option value="8">8 personas</option>
+                                    <option value="9">9 personas</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botón de envío -->
+                    <div class="col-md-12 mt-4">
+                        <button class="btn btn-primary btn-block py-3" type="submit" 
+                                style="border-radius: 8px; font-weight: 600; letter-spacing: 1px; transition: all 0.3s;">
+                            <i class="fas fa-paper-plane me-2"></i> Enviar Reserva
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function enviarWhatsApp(event) {
+    event.preventDefault();
+    
+    // Obtener los valores del formulario
+    const nombre = document.getElementById('nombreCliente').value;
+    const telefono = document.getElementById('telefonoCliente').value;
+    const cabana = document.getElementById('cabana').value;
+    const checkin = document.getElementById('checkin').value;
+    const checkout = document.getElementById('checkout').value;
+    const cantidad = document.getElementById('cantidad').value;
+    
+    // Crear mensaje para WhatsApp
+    const mensaje = `*Nueva Reserva*%0A%0A` +
+                    `*Nombre:* ${nombre}%0A` +
+                    `*Teléfono:* ${telefono}%0A` +
+                    `*Cabaña:* ${cabana}%0A` +
+                    `*Check-in:* ${checkin}%0A` +
+                    `*Check-out:* ${checkout}%0A` +
+                    `*Personas:* ${cantidad}`;
+    
+    // Número de WhatsApp de la empresa
+    const whatsappNumber = '525559024785';
+    
+    // Abrir WhatsApp con el mensaje
+    window.open(`https://wa.me/${whatsappNumber}?text=${mensaje}`, '_blank');
+    
+    // Opcional: Resetear el formulario después del envío
+    document.getElementById('reservaForm').reset();
+    
+    // Opcional: Mostrar mensaje de confirmación
+    alert('Gracias por tu reserva. Serás contactado pronto por WhatsApp.');
+}
+</script>
+    <!-- Booking End -->
+
+
+    <!-- Contact Start -->
+    <!-- Contactos para Reservar Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Contacto Directo</h6>
+            <h1>Contáctanos para Reservar</h1>
+            <p class="mb-5">Comunícate directamente con nosotros por WhatsApp o consulta en Airbnb</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <!-- Tarjeta de Contactos -->
+            <div class="col-lg-8 mb-5">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <h3><i class="fab fa-whatsapp"></i> Contacto por WhatsApp</h3>
+                    </div>
+                    <div class="p-4">
+                        <div class="row">
+                            <!-- Contacto 1 -->
+                            <div class="col-md-4 mb-4">
+                                <div class="contact-person text-center p-3 h-100 d-flex flex-column" style="border-radius: 10px; background: #f8f9fa; border: 1px solid #eaeaea;">
+                                    <div class="mb-3">
+                                        <i class="fas fa-user-circle fa-3x" style="color: #79b52f;"></i>
+                                    </div>
+                                    <h5 class="mb-2" style="color: #333;">Roberto</h5>
+                                    <p class="mb-3 text-muted">Encargado de Reservas</p>
+                                    <a href="https://wa.me/525557024785" class="btn btn-success mt-auto" target="_blank" style="background-color: #25D366; border-color: #25D366;">
+                                        <i class="fab fa-whatsapp me-2"></i> 55 5702 4785
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Contacto 2 -->
+                            <div class="col-md-4 mb-4">
+                                <div class="contact-person text-center p-3 h-100 d-flex flex-column" style="border-radius: 10px; background: #f8f9fa; border: 1px solid #eaeaea;">
+                                    <div class="mb-3">
+                                        <i class="fas fa-user-circle fa-3x" style="color: #79b52f;"></i>
+                                    </div>
+                                    <h5 class="mb-2" style="color: #333;">Edith</h5>
+                                    <p class="mb-3 text-muted">Encargada de Reservas</p>
+                                    <a href="https://wa.me/525511393996" class="btn btn-success mt-auto" target="_blank" style="background-color: #25D366; border-color: #25D366;">
+                                        <i class="fab fa-whatsapp me-2"></i> 55 1139 3996
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Contacto 3 -->
+                            <div class="col-md-4 mb-4">
+                                <div class="contact-person text-center p-3 h-100 d-flex flex-column" style="border-radius: 10px; background: #f8f9fa; border: 1px solid #eaeaea;">
+                                    <div class="mb-3">
+                                        <i class="fas fa-user-circle fa-3x" style="color: #79b52f;"></i>
+                                    </div>
+                                    <h5 class="mb-2" style="color: #333;">Roberta</h5>
+                                    <p class="mb-3 text-muted">Administración</p>
+                                    <a href="https://wa.me/525531627224" class="btn btn-success mt-auto" target="_blank" style="background-color: #25D366; border-color: #25D366;">
+                                        <i class="fab fa-whatsapp me-2"></i> 55 3162 7224
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-3 text-center" style="background-color: #f0f7f0; border-radius: 8px; border-left: 4px solid #79b52f;">
+                            <p class="mb-2"><i class="fas fa-clock me-2" style="color: #79b52f;"></i> <span class="fw-bold">Horario de atención:</span> 8:00 AM - 9:00 PM<br><span class="text-muted" style="font-size: 0.85rem;"><i class="fas fa-info-circle me-1"></i> Fuera del horario podemos tardar en contestar</span></p>
+                            <p class="mb-0"><i class="fas fa-info-circle me-2" style="color: #79b52f;"></i> Responde más rápido por WhatsApp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta de Airbnb -->
+            <div class="col-lg-8">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <h3><i class="fab fa-airbnb"></i> Reserva por Airbnb</h3>
+                    </div>
+                    <div class="p-4">
+                        <div class="row">
+                            <!-- Chalet -->
+                            <div class="col-md-6 mb-4">
+                                <div class="airbnb-card text-center p-4 h-100 d-flex flex-column" style="border-radius: 10px; background: #f8f9fa; border: 1px solid #eaeaea;">
+                                    <div class="mb-3">
+                                        <i class="fab fa-airbnb fa-3x" style="color: #FF5A5F;"></i>
+                                    </div>
+                                    <h5 class="mb-3" style="color: #333;">Robertas Chalet</h5>
+                                    <p class="mb-4">Capacidad: 9 personas + 3 en sillones</p>
+                                    <a href="https://www.airbnb.mx/rooms/44634092?source_impression_id=p3_1768846507_P3QpYlrhDneJDt9H" 
+                                       class="btn btn-danger mt-auto" target="_blank" style="background-color: #FF5A5F; border-color: #FF5A5F;">
+                                        <i class="fab fa-airbnb me-2"></i> Ver en Airbnb
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <!-- Lille -->
+                            <div class="col-md-6 mb-4">
+                                <div class="airbnb-card text-center p-4 h-100 d-flex flex-column" style="border-radius: 10px; background: #f8f9fa; border: 1px solid #eaeaea;">
+                                    <div class="mb-3">
+                                        <i class="fab fa-airbnb fa-3x" style="color: #FF5A5F;"></i>
+                                    </div>
+                                    <h5 class="mb-3" style="color: #333;">La Suite de Roberta's Chalet</h5>
+                                    <p class="mb-4">Capacidad: 4 personas + 1 en sillón</p>
+                                    <a href="https://es-l.airbnb.com/rooms/1394233513667637815?source_impression_id=p3_1768846527_P3Anic-knhEDZBPQ" 
+                                       class="btn btn-danger mt-auto" target="_blank" style="background-color: #FF5A5F; border-color: #FF5A5F;">
+                                        <i class="fab fa-airbnb me-2"></i> Ver en Airbnb
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-3 text-center" style="background-color: #fff0f0; border-radius: 8px; border-left: 4px solid #FF5A5F;">
+                            <p class="mb-2"><i class="fas fa-star me-2" style="color: #FF5A5F;"></i> Reserva segura con garantía de Airbnb</p>
+                            <p class="mb-0"><i class="fas fa-calendar-check me-2" style="color: #FF5A5F;"></i> Confirmación instantánea de disponibilidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Información Adicional -->
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-8">
+                <div class="p-4 text-center" style="background: linear-gradient(135deg, #79b52f 0%, #5a8e22 100%); color: white; border-radius: 10px;">
+                    <h4 class="mb-3"><i class="fas fa-lightbulb me-2"></i> Recomendación</h4>
+                    <p class="mb-2">Para consultar disponibilidad inmediata, recomendamos usar WhatsApp.</p>
+                    <p class="mb-2">Para reservas con pago en línea, recomendamos Airbnb.</p>
+                    <p class="mb-0">También puedes usar el <strong>formulario de reserva superior</strong> de esta página.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Contactos para Reservar End -->
+    <!-- Contact End -->
+    <!-- Mapa -->
+        <div class="map-container">
+            <h3 class="mb-4 text-center"><i class="fas fa-map-marked-alt text-primary me-2"></i>Encuéntranos en el mapa</h3>
+            <div class="map-frame">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3751.3588222154663!2d-97.94859482508862!3d19.909278525285977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d0716b4a23f225%3A0xeef3887d2e0e44a1!2sCaba%C3%B1as%20Roberta&#39;s%20Chalett!5e0!3m2!1ses-419!2smx!4v1743439825824!5m2!1ses-419!2smx" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+<!-- WhatsApp Chat Widget -->
+<div class="whatsapp-widget">
+    <div class="whatsapp-header">
+        <div class="whatsapp-title">
+            <i class="fab fa-whatsapp"></i>
+            <h3>Chatea con nosotros</h3>
+        </div>
+        <button class="close-chat">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="whatsapp-body">
+        <div class="welcome-message">
+            <p>¡Hola! ¿En qué podemos ayudarte? Escríbenos directamente por WhatsApp y te atenderemos de inmediato.</p>
+        </div>
+        
+        <div class="quick-options">
+            <button class="quick-btn" data-message="Hola, quiero hacer una reserva">
+                <i class="fas fa-calendar-check"></i> Hacer reservación
+            </button>
+            <button class="quick-btn" data-message="¿Qué servicios incluyen las cabañas?">
+                <i class="fas fa-concierge-bell"></i> Preguntar por servicios
+            </button>
+            <button class="quick-btn" data-message="¿Tienen disponibilidad para...?">
+                <i class="fas fa-calendar-alt"></i> Consultar disponibilidad
+            </button>
+        </div>
+    </div>
+    
+    <div class="whatsapp-footer">
+        <a href="https://wa.me/5215511393996" class="whatsapp-link" target="_blank">
+            <i class="fab fa-whatsapp"></i> Abrir WhatsApp
+        </a>
+    </div>
+</div>
+
+<button class="whatsapp-toggle" style="display: none;">
+    <i class="fab fa-whatsapp"></i>
+</button>
+
+<style>
+    /* WhatsApp Widget Styles */
+    .whatsapp-widget {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 300px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        z-index: 9999;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .whatsapp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+        background-color: #79b52f;
+        color: white;
+    }
+    
+    .whatsapp-title {
+        display: flex;
+        align-items: center;
+    }
+    
+    .whatsapp-title i {
+        font-size: 22px;
+        margin-right: 10px;
+    }
+    
+    .whatsapp-title h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    
+    .close-chat {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        padding: 5px;
+    }
+    
+    .whatsapp-body {
+        padding: 15px;
+    }
+    
+    .welcome-message {
+        background: #f5f5f5;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    
+    .quick-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .quick-btn {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .quick-btn i {
+        margin-right: 8px;
+        color: #79b52f;
+        font-size: 14px;
+        min-width: 20px;
+    }
+    
+    .quick-btn:hover {
+        background: #f9f9f9;
+        border-color: #79b52f;
+    }
+    
+    .whatsapp-footer {
+        padding: 12px 15px;
+        background: #f9f9f9;
+        text-align: center;
+    }
+    
+    .whatsapp-link {
+        display: block;
+        background-color: #25D366;
+        color: white;
+        padding: 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.3s;
+    }
+    
+    .whatsapp-link:hover {
+        background-color: #128C7E;
+    }
+    
+    .whatsapp-link i {
+        margin-right: 8px;
+    }
+    
+    .whatsapp-toggle {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        background-color: #25D366;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 28px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        z-index: 9998;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        .whatsapp-widget {
+            width: calc(100% - 40px);
+            right: 20px;
+            bottom: 20px;
+        }
+        
+        .whatsapp-toggle {
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+        }
+    }
+</style>
+
+<script>
+    // Control del widget de WhatsApp
+    document.addEventListener('DOMContentLoaded', function() {
+        const widget = document.querySelector('.whatsapp-widget');
+        const toggleBtn = document.querySelector('.whatsapp-toggle');
+        const closeBtn = document.querySelector('.close-chat');
+        const quickBtns = document.querySelectorAll('.quick-btn');
+        
+        // Mostrar el botón toggle en móviles
+        function checkScreenSize() {
+            if (window.innerWidth <= 768) {
+                widget.style.display = 'none';
+                toggleBtn.style.display = 'flex';
+            } else {
+                widget.style.display = 'block';
+                toggleBtn.style.display = 'none';
+            }
+        }
+        
+        // Verificar tamaño de pantalla al cargar y al redimensionar
+        checkScreenSize();
+        window.addEventListener('resize', checkScreenSize);
+        
+        // Toggle del widget en móviles
+        toggleBtn.addEventListener('click', function() {
+            if (widget.style.display === 'none' || widget.style.display === '') {
+                widget.style.display = 'block';
+            } else {
+                widget.style.display = 'none';
+            }
+        });
+        
+        // Cerrar el widget
+        closeBtn.addEventListener('click', function() {
+            if (window.innerWidth <= 768) {
+                widget.style.display = 'none';
+            } else {
+                widget.style.display = 'none';
+                toggleBtn.style.display = 'flex';
+            }
+        });
+        
+        // Acción para los botones rápidos
+        quickBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const message = encodeURIComponent(btn.getAttribute('data-message'));
+                window.open(`https://wa.me/5215511393996?text=${message}`, '_blank');
+            });
+        });
+    });
+</script>
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 py-5 px-sm-3 px-lg-5" style="margin-top: 90px;">
+        <div class="row pt-5">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <a href="" class="navbar-brand">
+                    <h1 class="text-primary"><span class="text-white">Roberta</span>'s</h1>
+                </a>
+                <p>Escápate a la naturaleza, descansa en confort</p>
+                <h6 class="text-white text-uppercase mt-4 mb-3" style="letter-spacing: 5px;"> Siguenos</h6>
+                <div class="d-flex justify-content-start">
+                    <a class="btn btn-outline-primary btn-square mr-2" href="https://www.airbnb.mx/rooms/44634092?search_mode=regular_search&adults=1&check_in=2025-03-23&check_out=2025-03-28&children=0&infants=0&source_impression_id=p3_1742498719_P3m6G-9Hez8qjTl7&previous_page_section_name=1000&heroPhotoId=1497662556" target="_BLANK"><i class="fab fa-airbnb"></i></a>
+                    <a class="btn btn-outline-primary btn-square mr-2" href="https://www.facebook.com/robertogomezrobles" target="_BLANK"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-primary btn-square" href="https://www.instagram.com/rentacabana_robertas_zacatlan?igsh=MTA4d3JndzdieWtheA==" target="_BLANK"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;"></h5>
+                <div class="d-flex flex-column justify-content-start">
+                    
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;"></h5>
+                <div class="d-flex flex-column justify-content-start">
+                    
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">Contactanos</h5>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>  Carr Zacatlán-San Miguel Tenango Km 6, 73316 Pue.</p>
+                <p><i class="fa fa-phone-alt mr-2"></i> 55 1139 3996</p>
+                <p><i class="fa fa-envelope mr-2"></i>gorr720828@gmail.com</p>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid bg-dark text-white border-top py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
+        <div class="row">
+            <div class="col-lg-6 text-center text-md-left mb-3 mb-md-0">
+                <p class="m-0 text-white-50">Copyright &copy; <a href="#">Roberta's Chalett</a>. All Rights Reserved.</a>
+                </p>
+            </div>
+            <div class="col-lg-6 text-center text-md-right">
+                <p class="m-0 text-white-50"><a href="https://htmlcodex.com"></a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="mail/jqBootstrapValidation.min.js"></script>
+    <script src="mail/contact.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
+
+
