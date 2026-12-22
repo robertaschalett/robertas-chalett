@@ -324,6 +324,18 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
       <div class="grid">
         <!-- ============ FORM ============ -->
         <section class="card" aria-label="Datos de la cotización">
+          <span class="step-label">Tus datos</span>
+          <div class="fields">
+            <div class="field">
+              <label for="guest-name">Nombre</label>
+              <input id="guest-name" type="text" autocomplete="name" placeholder="Tu nombre" />
+            </div>
+            <div class="field">
+              <label for="guest-phone">Teléfono celular</label>
+              <input id="guest-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 0000 0000" />
+            </div>
+          </div>
+
           <span class="step-label" id="lbl-unit">1 · ¿Qué cabaña?</span>
           <div class="units" role="radiogroup" aria-labelledby="lbl-unit">
             <label class="unit" data-unit="suite">
@@ -597,6 +609,8 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
 
       /* ================= Estado / elementos ================= */
       var els = {
+        guestName: document.getElementById("guest-name"),
+        guestPhone: document.getElementById("guest-phone"),
         people: document.getElementById("people"),
         peopleHint: document.getElementById("people-hint"),
         checkin: document.getElementById("checkin"),
@@ -875,6 +889,10 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
         /* --- Texto de la cotización (WhatsApp y copiar) --- */
         var lines = [];
         lines.push("Hola, quiero reservar en Roberta's Chalett 🏡");
+        var guestName = els.guestName.value.trim();
+        var guestPhone = els.guestPhone.value.trim();
+        if (guestName) lines.push("Nombre: " + guestName);
+        if (guestPhone) lines.push("Teléfono: " + guestPhone);
         lines.push("");
         lines.push("Unidad: " + unit.name);
         lines.push("Personas: " + people + (unitKey === "chalett" && people < 5 ? " (tarifa de 5 personas)" : ""));
@@ -904,6 +922,8 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
       /* ================= Eventos ================= */
       var radios = document.querySelectorAll('input[name="unit"]');
       for (var i = 0; i < radios.length; i++) radios[i].addEventListener("change", calculate);
+      els.guestName.addEventListener("input", calculate);
+      els.guestPhone.addEventListener("input", calculate);
       els.people.addEventListener("change", calculate);
       els.checkin.addEventListener("change", function () {
         if (els.checkin.value) {
