@@ -74,16 +74,13 @@
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
-      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px 48px; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 10px 16px 48px; }
 
-      /* ---------- Hero ---------- */
-      .hero { padding: 28px 4px 4px; }
-      .hero-text { max-width: 640px; }
-      .hero-text h1 {
+      .page-title {
         font-family: "Lora", Georgia, serif;
-        font-size: clamp(1.7rem, 5.4vw, 2.6rem);
-        line-height: 1.12; margin: 0; font-weight: 700;
-        color: var(--pine-dark);
+        font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+        font-weight: 700; line-height: 1.15;
+        margin: 16px 0 4px; color: var(--ink);
       }
 
       .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
@@ -321,12 +318,7 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
 </head>
   <body>
     <div class="wrap">
-      <header class="hero">
-        <div class="hero-text">
-          <h1>Cotiza tu estancia en Roberta's Chalett</h1>
-        </div>
-      </header>
-
+      <h1 class="page-title">Cotiza tu estancia en Roberta's Chalett</h1>
       <div class="grid">
         <!-- ============ FORM ============ -->
         <section class="card" aria-label="Datos de la cotización">
