@@ -549,40 +549,29 @@
                             <h3><i class="far fa-calendar-alt"></i> Calendario de Disponibilidad</h3>
                         </div>
                         <div class="p-4">
-                            <p class="mb-3">Consulta las fechas disponibles para tu estancia. Los días marcados indican períodos ocupados. El calendario es informativo y se actualiza regularmente.</p>
+                            <p class="mb-3">Consulta las fechas disponibles para tu estancia en ambas cabañas. Es la disponibilidad real: se actualiza automáticamente con las reservaciones confirmadas.</p>
                             
-                            <div class="calendar-tabs">
-                                <button class="calendar-tab active" data-cabin="chalet">Robertas Chalet</button>
-                                <button class="calendar-tab" data-cabin="lille">La Suite de Roberta's Chalet</button>
+                            <div class="calendar-wrapper" style="height: 950px;">
+                                <iframe src="disponibilidad/" title="Disponibilidad en vivo de Roberta's Chalett"
+                                        style="border: 0; width: 100%; height: 100%;"
+                                        loading="lazy">
+                                </iframe>
                             </div>
-                            
-                            <div class="calendar-wrapper">
-                                <!-- Calendario de Google para Chalet -->
-                                <iframe id="chaletCalendar" src="https://calendar.google.com/calendar/embed?height=500&wkst=1&ctz=America%2FMexico_City&title=Robertas%20Chalet%20-%20Disponibilidad&showNav=1&showDate=1&showPrint=0&showTabs=1&showCalendars=0&src=Njc1MDM3NjliNzA4NDZlNTBlNjFjNDJkZmU2NThjN2NjZTI0YTllYjU1MzFkNmIwMzJlZjk1MDIzOWQ0ODdhMUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23039BE5" 
-                                        style="border: 0; width: 100%; height: 100%;" 
-                                        frameborder="0" 
-                                        scrolling="no">
-                                </iframe>
-                                
-                                <!-- Calendario de Google para Lille -->
-                                <iframe id="lilleCalendar" src="https://calendar.google.com/calendar/embed?height=500&wkst=1&ctz=America%2FMexico_City&title=La%20Suite%20de%20Roberta%27s%20Chalet%20-%20Disponibilidad&showNav=1&showDate=1&showPrint=0&showTabs=1&showCalendars=0&src=MjI1ZTZlYTVmNTg3YTEzNzA0NjgwZGU2YmIzODM4ZmQ3OTUwMjdiYTlhOTM5NGE4MmZiNzBjNzVkYmU4YWIxMEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23D50000" 
-                                        style="border: 0; width: 100%; height: 100%; display: none;" 
-                                        frameborder="0" 
-                                        scrolling="no">
-                                </iframe>
+                            <div class="text-center mt-3">
+                                <a href="disponibilidad/" class="btn btn-primary py-2 px-4">Abrir disponibilidad en pantalla completa</a>
                             </div>
                             
                             <div class="calendar-info">
                                 <h5><i class="fas fa-info-circle me-2"></i> Cómo interpretar el calendario:</h5>
                                 <ul class="mb-0">
-                                    <li><strong>Días disponibles:</strong> Aparecen sin color o con un tono claro</li>
-                                    <li><strong>Días ocupados/reservados:</strong> Aparecen marcados en color (eventos en el calendario)</li>
-                                    <li><strong>Para reservar:</strong> Consulta disponibilidad y utiliza el formulario de reserva superior</li>
+                                    <li><strong>Días disponibles:</strong> Los que aparecen libres en el calendario</li>
+                                    <li><strong>Días ocupados/reservados:</strong> Aparecen marcados como ocupados</li>
+                                    <li><strong>Para reservar:</strong> Elige tus fechas y utiliza el formulario de reserva o escríbenos por WhatsApp</li>
                                 </ul>
                             </div>
                             
                             <div class="disclaimer-box">
-                                <i class="fas fa-exclamation-circle me-2"></i> Este calendario es informativo. Para confirmar disponibilidad y realizar reservaciones, utiliza el formulario de reserva o contáctanos directamente.
+                                <i class="fas fa-exclamation-circle me-2"></i> La disponibilidad se actualiza automáticamente cada pocas horas. Para confirmar tu reservación, utiliza el formulario de reserva o contáctanos directamente.
                             </div>
                         </div>
                     </div>
@@ -916,31 +905,6 @@
             if (cabinType && peopleCount && checkInDate && checkOutDate) {
                 calculateBudget();
             }
-            
-            // ===== FUNCIONES PARA EL CALENDARIO =====
-            // Manejo de pestañas del calendario
-            const calendarTabs = document.querySelectorAll('.calendar-tab');
-            const chaletCalendar = document.getElementById('chaletCalendar');
-            const lilleCalendar = document.getElementById('lilleCalendar');
-            
-            calendarTabs.forEach(tab => {
-                tab.addEventListener('click', function() {
-                    const cabin = this.getAttribute('data-cabin');
-                    
-                    // Actualizar pestañas activas
-                    calendarTabs.forEach(t => t.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    // Mostrar calendario correspondiente
-                    if (cabin === 'chalet') {
-                        chaletCalendar.style.display = 'block';
-                        lilleCalendar.style.display = 'none';
-                    } else {
-                        chaletCalendar.style.display = 'none';
-                        lilleCalendar.style.display = 'block';
-                    }
-                });
-            });
             
             // ===== FUNCIONES PARA EL WIDGET DE WHATSAPP =====
             // Control del widget de WhatsApp
