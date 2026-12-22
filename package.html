@@ -445,116 +445,34 @@
             <div class="text-center mb-5">
                 <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Herramientas de Planificación</h6>
                 <h1>Calcula tu Presupuesto y Consulta Disponibilidad</h1>
-                <p class="mb-0">Utiliza nuestra calculadora para estimar el costo de tu estancia y consulta los calendarios en tiempo real para planificar tu visita.</p>
+                <p class="mb-0">Utiliza nuestro cotizador oficial para calcular el costo exacto de tu estancia y consulta la disponibilidad en tiempo real para planificar tu visita.</p>
             </div>
             
             <div class="row">
                 <!-- Columna de la Calculadora -->
-                <div class="col-lg-6 mb-4">
+                <div class="col-lg-12 mb-4">
                     <div class="feature-card">
                         <div class="feature-header">
-                            <h3><i class="fas fa-calculator"></i> Calculadora de Presupuesto</h3>
+                            <h3><i class="fas fa-calculator"></i> Cotizador Oficial</h3>
                         </div>
                         <div class="p-4">
-                            <p class="mb-3">Calcula el costo de tu estancia según la cabaña, número de personas, fechas y temporada, con los precios oficiales de reserva directa. Sujeto a disponibilidad.</p>
+                            <p class="mb-3">Calcula el costo exacto de tu estancia con los precios oficiales de reserva directa y revisa las fechas ocupadas en el calendario del cotizador.</p>
                             
-                            <div class="error-message" id="errorMessage"></div>
-                            
-                            <form class="calculator-form" id="calculatorForm">
-                                <div class="row">
-                                    <div class="col-md-12 mb-3">
-                                        <label for="cabinType">Tipo de cabaña:</label>
-                                        <select class="form-select" id="cabinType" required>
-                                            <option value="">Selecciona una cabaña</option>
-                                            <option value="chalet">Chalett Familiar</option>
-                                            <option value="lille">La Suite de Roberta's Chalet</option>
-                                            <option value="ambas">Chalett + Suite</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <div class="col-md-12 mb-3">
-                                        <label for="peopleCount">Número de personas:</label>
-                                        <input type="number" class="form-control" id="peopleCount" min="1" max="13" value="2" required>
-                                    </div>
-                                    
-                                    <div id="capacityInfo" class="capacity-box">
-                                        <!-- Información de capacidad se actualizará aquí con JS -->
-                                    </div>
-                                    
-                                    <div class="col-md-6 mb-3">
-                                        <label for="checkInDate">Fecha de entrada:</label>
-                                        <input type="date" class="form-control" id="checkInDate" required>
-                                    </div>
-                                    
-                                    <div class="col-md-6 mb-3">
-                                        <label for="checkOutDate">Fecha de salida:</label>
-                                        <input type="date" class="form-control" id="checkOutDate" required>
-                                    </div>
-                                    
-                                    <div class="col-md-12 mb-3">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" id="lenaCheck">
-                                            <label class="form-check-label" for="lenaCheck">Agregar carga de leña ($200)</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <button type="button" class="btn-calculate" id="calculateButton">
-                                            <i class="fas fa-calculator me-2"></i> Calcular Presupuesto
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                            
-                            <div class="result-box" id="resultContainer">
-                                <h4 class="result-title">Presupuesto Estimado</h4>
-                                <div class="result-item">
-                                    <span>Cabaña:</span>
-                                    <span id="resultCabin"></span>
-                                </div>
-                                <div class="result-item">
-                                    <span>Personas:</span>
-                                    <span id="resultPeople"></span>
-                                </div>
-                                <div class="result-item">
-                                    <span>Noches:</span>
-                                    <span id="resultNights"></span>
-                                </div>
-                                <div class="result-item">
-                                    <span>Temporada:</span>
-                                    <span id="resultSeason"></span>
-                                </div>
-                                <div class="result-item">
-                                    <span>Precio por noche (promedio):</span>
-                                    <span id="resultPricePerNight"></span>
-                                </div>
-                                <div class="result-item">
-                                    <span>Leña:</span>
-                                    <span id="resultExtraCost"></span>
-                                </div>
-                                <div class="result-item" id="rowDiscount" style="display: none;">
-                                    <span id="discountLabel">Descuento:</span>
-                                    <span id="resultDiscount"></span>
-                                </div>
-                                <div class="result-item total">
-                                    <span>Total estimado:</span>
-                                    <span id="resultTotal"></span>
-                                </div>
-                                
-                                <div id="nightBreakdown" style="margin-top: 15px; display: none;">
-                                    <h5 style="color: #333; margin-bottom: 10px; font-weight: 600;">Desglose por noches:</h5>
-                                    <div id="nightDetails"></div>
-                                </div>
-                                
-                                <div class="disclaimer-box mt-3">
-                                    <i class="fas fa-info-circle me-2"></i> Precios oficiales de reserva directa. Sujeto a disponibilidad.
-                                </div>
+                            <div class="calendar-wrapper" style="height: 1150px;">
+                                <iframe src="cotizador/" title="Cotizador oficial de Roberta's Chalett"
+                                        style="border: 0; width: 100%; height: 100%;"
+                                        loading="lazy">
+                                </iframe>
+                            </div>
+                            <div class="text-center mt-3">
+                                <a href="cotizador/" class="btn btn-primary py-2 px-4">Abrir el cotizador en pantalla completa</a>
                             </div>
                         </div>
                     </div>
                 </div>
                 
                 <!-- Columna del Calendario -->
-                <div class="col-lg-6 mb-4">
+                <div class="col-lg-12 mb-4">
                     <div class="feature-card">
                         <div class="feature-header">
                             <h3><i class="far fa-calendar-alt"></i> Calendario de Disponibilidad</h3>
@@ -770,128 +688,6 @@
         // ===== FUNCIONES PARA LA CALCULADORA =====
         // Establecer año actual en el footer (si es necesario)
         document.addEventListener('DOMContentLoaded', function() {
-            // Configurar fechas mínimas en los inputs de fecha de la calculadora
-            const today = new Date();
-            const tomorrow = new Date(today);
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            
-            // Formatear como YYYY-MM-DD
-            const formatDateForInput = (date) => {
-                const year = date.getFullYear();
-                const month = String(date.getMonth() + 1).padStart(2, '0');
-                const day = String(date.getDate()).padStart(2, '0');
-                return `${year}-${month}-${day}`;
-            };
-            
-            document.getElementById('checkInDate').min = formatDateForInput(today);
-            document.getElementById('checkOutDate').min = formatDateForInput(tomorrow);
-            document.getElementById('checkInDate').value = formatDateForInput(today);
-            document.getElementById('checkOutDate').value = formatDateForInput(tomorrow);
-            
-            // Los precios oficiales están en el motor de precios al final de este script.
-            
-            // Actualizar información de capacidad según la cabaña seleccionada
-            const cabinTypeSelect = document.getElementById('cabinType');
-            const peopleCountInput = document.getElementById('peopleCount');
-            const capacityInfoDiv = document.getElementById('capacityInfo');
-            
-            window.updateCapacityInfo = function() {
-                const cabinType = cabinTypeSelect.value;
-                let html = '';
-                
-                if (cabinType === 'chalet') {
-                    html = `
-                        <h5><i class="fas fa-home me-2"></i> Chalett Familiar</h5>
-                        <p class="mb-1"><i class="fas fa-users me-2"></i> Capacidad: de 5 a 9 personas</p>
-                        <p class="mb-0"><i class="fas fa-info-circle me-2"></i> Si son menos de 5, se cobra la tarifa de 5 personas</p>
-                    `;
-                    peopleCountInput.max = 9;
-                    
-                } else if (cabinType === 'lille') {
-                    html = `
-                        <h5><i class="fas fa-home me-2"></i> La Suite de Roberta's Chalet</h5>
-                        <p class="mb-1"><i class="fas fa-users me-2"></i> Capacidad: de 1 a 4 personas</p>
-                        <p class="mb-0"><i class="fas fa-info-circle me-2"></i> Máximo: 4 personas</p>
-                    `;
-                    peopleCountInput.max = 4;
-                    
-                } else if (cabinType === 'ambas') {
-                    html = `
-                        <h5><i class="fas fa-home me-2"></i> Chalett + Suite</h5>
-                        <p class="mb-1"><i class="fas fa-users me-2"></i> Capacidad: de 10 a 13 personas</p>
-                        <p class="mb-0"><i class="fas fa-info-circle me-2"></i> Tarifa única, sin importar si son menos de 10</p>
-                    `;
-                    peopleCountInput.max = 13;
-                    
-                } else {
-                    html = '<p class="mb-0">Selecciona una cabaña para ver su capacidad</p>';
-                    peopleCountInput.max = 13;
-                }
-                
-                if (parseInt(peopleCountInput.value) > parseInt(peopleCountInput.max)) {
-                    peopleCountInput.value = peopleCountInput.max;
-                }
-                
-                capacityInfoDiv.innerHTML = html;
-            };
-            
-            cabinTypeSelect.addEventListener('change', updateCapacityInfo);
-            updateCapacityInfo(); // Llamada inicial
-            
-            // Calcular presupuesto
-            document.getElementById('calculateButton').addEventListener('click', calculateBudget);
-            
-            // Calcular automáticamente al cambiar fechas
-            document.getElementById('checkInDate').addEventListener('change', function() {
-                // Ajustar fecha mínima de salida
-                const checkInDate = new Date(this.value);
-                const minCheckOut = new Date(checkInDate);
-                minCheckOut.setDate(minCheckOut.getDate() + 1);
-                
-                document.getElementById('checkOutDate').min = minCheckOut.toISOString().split('T')[0];
-                
-                // Si la fecha de salida es anterior a la nueva fecha mínima, actualizarla
-                const checkOutDate = new Date(document.getElementById('checkOutDate').value);
-                if (checkOutDate <= checkInDate) {
-                    document.getElementById('checkOutDate').value = minCheckOut.toISOString().split('T')[0];
-                }
-                
-                // Calcular automáticamente si todos los campos están completos
-                const cabinType = document.getElementById('cabinType').value;
-                const peopleCount = document.getElementById('peopleCount').value;
-                const checkInDateVal = document.getElementById('checkInDate').value;
-                const checkOutDateVal = document.getElementById('checkOutDate').value;
-                
-                if (cabinType && peopleCount && checkInDateVal && checkOutDateVal) {
-                    calculateBudget();
-                }
-            });
-            
-            // Calcular automáticamente si todos los campos están completos
-            const formInputs = document.querySelectorAll('#calculatorForm select, #calculatorForm input');
-            formInputs.forEach(input => {
-                input.addEventListener('change', function() {
-                    const cabinType = document.getElementById('cabinType').value;
-                    const peopleCount = document.getElementById('peopleCount').value;
-                    const checkInDate = document.getElementById('checkInDate').value;
-                    const checkOutDate = document.getElementById('checkOutDate').value;
-                    
-                    if (cabinType && peopleCount && checkInDate && checkOutDate) {
-                        calculateBudget();
-                    }
-                });
-            });
-            
-            // Calcular al cargar la página si hay datos suficientes
-            const cabinType = document.getElementById('cabinType').value;
-            const peopleCount = document.getElementById('peopleCount').value;
-            const checkInDate = document.getElementById('checkInDate').value;
-            const checkOutDate = document.getElementById('checkOutDate').value;
-            
-            if (cabinType && peopleCount && checkInDate && checkOutDate) {
-                calculateBudget();
-            }
-            
             // ===== FUNCIONES PARA EL WIDGET DE WHATSAPP =====
             // Control del widget de WhatsApp
             const widget = document.querySelector('.whatsapp-widget');
@@ -946,240 +742,7 @@
             });
         });
         
-        /* MOTOR-OFICIAL-INICIO
-           Motor de precios oficial (tabla v3 de reserva directa), el mismo del cotizador:
-           temporada por noche, descuentos oficiales y estancia mínima. */
-        var PRICES = {
-            lille:  { name: "La Suite de Roberta's Chalet", max: 4,
-                      rates: { baja: 1600, media: 1900, alta: 2400 } },
-            chalet: { name: "Chalett Familiar", max: 9,
-                      byPeople: {
-                        5: { baja: 2250, media: 2650, alta: 3300 },
-                        6: { baja: 2450, media: 2900, alta: 3650 },
-                        7: { baja: 2700, media: 3200, alta: 4000 },
-                        8: { baja: 2950, media: 3450, alta: 4300 },
-                        9: { baja: 3150, media: 3700, alta: 4650 }
-                      } },
-            ambas:  { name: "Chalett + Suite", max: 13,
-                      rates: { baja: 4050, media: 4750, alta: 5950 } }
-        };
-        var ALTA_RANGES = [
-            ["2026-12-31", "2027-01-02"],
-            ["2027-01-29", "2027-02-01"],
-            ["2027-03-12", "2027-03-15"],
-            ["2027-03-22", "2027-04-02"],
-            ["2027-04-30", "2027-05-02"],
-            ["2027-07-15", "2027-08-15"],
-            ["2027-09-16", "2027-09-19"],
-            ["2027-10-29", "2027-11-02"],
-            ["2027-12-18", "2028-01-02"]
-        ];
-        var ESFERAS_START = "2027-11-05", ESFERAS_END = "2027-12-17";
-        var MIN_STAY_EXCEPTIONS = [
-            { unit: "chalet", arrival: "2026-12-20" },
-            { unit: "lille", arrival: "2026-12-21" },
-            { unit: "lille", arrival: "2026-12-30" }
-        ];
-        var LENA_PRICE = 200;
-        var SEASON_NAME = { baja: "Baja", media: "Media", alta: "Alta" };
-
-        function pad2(n) { return (n < 10 ? "0" : "") + n; }
-        function toISODate(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
-
-        // Función para parsear fechas en hora local (sin problemas de UTC)
-        function parseDateLocal(dateStr) {
-            const [year, month, day] = dateStr.split('-').map(Number);
-            return new Date(year, month - 1, day);
-        }
-
-        function seasonFor(iso, dow) {
-            for (let i = 0; i < ALTA_RANGES.length; i++) {
-                const r = ALTA_RANGES[i];
-                if (iso >= r[0] && iso <= r[1]) return "alta";
-            }
-            if (iso >= ESFERAS_START && iso <= ESFERAS_END && (dow === 5 || dow === 6)) return "alta";
-            if (dow === 5 || dow === 6) return "media";
-            return "baja";
-        }
-
-        function rateFor(unitKey, people, season) {
-            const u = PRICES[unitKey];
-            if (unitKey === 'chalet') {
-                const p = Math.min(9, Math.max(5, people));
-                return u.byPeople[p][season];
-            }
-            return u.rates[season];
-        }
-
-        function isMinStayException(unitKey, ciStr) {
-            return MIN_STAY_EXCEPTIONS.some(function (e) {
-                return e.unit === unitKey && e.arrival === ciStr;
-            });
-        }
-
-        function computeQuote(unitKey, people, ciStr, coStr, lenaChecked, todayStr) {
-            const unit = PRICES[unitKey];
-            if (!unit) return { error: "Por favor selecciona un tipo de cabaña." };
-            if (people > unit.max) {
-                if (unitKey === 'chalet') return { error: "El Chalett Familiar es para máximo 9 personas. Para " + people + " personas te conviene Chalett + Suite." };
-                if (unitKey === 'lille') return { error: "La Suite de Roberta's Chalet es para máximo 4 personas. Para " + people + " personas te conviene el Chalett Familiar." };
-                return { error: "Nuestra capacidad máxima es de 13 personas (Chalett + Suite)." };
-            }
-            const ci = parseDateLocal(ciStr);
-            const co = parseDateLocal(coStr);
-            const n = Math.round((co - ci) / 86400000);
-            const nights = [];
-            for (let i = 0; i < n; i++) {
-                const d = new Date(ci.getFullYear(), ci.getMonth(), ci.getDate() + i);
-                const iso = toISODate(d);
-                const season = seasonFor(iso, d.getDay());
-                nights.push({ date: d, iso: iso, dow: d.getDay(), season: season, price: rateFor(unitKey, people, season) });
-            }
-            const hasAlta = nights.some(function (x) { return x.season === "alta"; });
-            if (nights.length === 1 && !isMinStayException(unitKey, ciStr)) {
-                const arrivalDow = ci.getDay();
-                if (arrivalDow === 5 || arrivalDow === 6) {
-                    return { error: "Los fines de semana la estancia mínima es de 2 noches. Agrega una noche más para cotizar." };
-                }
-                if (hasAlta) {
-                    return { error: "En temporada alta la estancia mínima es de 2 noches. Agrega una noche más para cotizar." };
-                }
-            }
-            const subtotal = nights.reduce(function (sum, x) { return sum + x.price; }, 0);
-            const allBaja = nights.every(function (x) { return x.season === "baja"; });
-            const daysAhead = Math.round((ci - parseDateLocal(todayStr)) / 86400000);
-            const discStay = (nights.length >= 4 && allBaja) ? 0.10 : 0;
-            const discEarly = (daysAhead >= 60 && !hasAlta) ? 0.05 : 0;
-            const discRate = Math.max(discStay, discEarly);
-            const discLabel = discRate > 0
-                ? (discStay >= discEarly
-                    ? "Descuento por estancia de 4+ noches en temporada baja (−10 %)"
-                    : "Descuento por reserva anticipada, 60+ días (−5 %)")
-                : "";
-            const discount = Math.round(subtotal * discRate);
-            const lena = lenaChecked ? LENA_PRICE : 0;
-            const total = subtotal - discount + lena;
-            return { unit: unit, nights: nights, subtotal: subtotal, discount: discount,
-                     discLabel: discLabel, lena: lena, total: total, hasAlta: hasAlta };
-        }
-        /* MOTOR-OFICIAL-FIN */
         
-        // Función principal para calcular el presupuesto
-        function calculateBudget() {
-            // Ocultar resultados anteriores y errores
-            document.getElementById('errorMessage').classList.remove('show');
-            document.getElementById('resultContainer').classList.remove('show');
-            document.getElementById('nightBreakdown').style.display = 'none';
-            
-            // Obtener valores del formulario
-            const cabinType = document.getElementById('cabinType').value;
-            const peopleCount = parseInt(document.getElementById('peopleCount').value);
-            const checkInVal = document.getElementById('checkInDate').value;
-            const checkOutVal = document.getElementById('checkOutDate').value;
-            
-            // Validaciones
-            if (!cabinType) {
-                showError('Por favor selecciona un tipo de cabaña.');
-                return;
-            }
-            
-            if (isNaN(peopleCount) || peopleCount < 1) {
-                showError('Por favor ingresa un número válido de personas.');
-                return;
-            }
-            
-            if (!checkInVal || !checkOutVal) {
-                showError('Por favor ingresa fechas válidas.');
-                return;
-            }
-            
-            const checkInDate = parseDateLocal(checkInVal);
-            const checkOutDate = parseDateLocal(checkOutVal);
-            
-            if (checkInDate >= checkOutDate) {
-                showError('La fecha de salida debe ser posterior a la fecha de entrada.');
-                return;
-            }
-            
-            const now = new Date();
-            const todayStr = toISODate(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
-            const lenaChecked = document.getElementById('lenaCheck').checked;
-            const q = computeQuote(cabinType, peopleCount, checkInVal, checkOutVal, lenaChecked, todayStr);
-            
-            if (q.error) {
-                showError(q.error);
-                return;
-            }
-            
-            // Formatear números como moneda
-            const formatter = new Intl.NumberFormat('es-MX', {
-                style: 'currency',
-                currency: 'MXN'
-            });
-            
-            // Mostrar resultados
-            document.getElementById('resultCabin').textContent = q.unit.name;
-            document.getElementById('resultPeople').textContent = peopleCount + ' personas' +
-                (cabinType === 'chalet' && peopleCount < 5 ? ' (tarifa de 5 personas)' : '');
-            document.getElementById('resultNights').textContent = q.nights.length;
-            
-            const topSeason = q.hasAlta ? 'alta' : (q.nights.some(function (x) { return x.season === 'media'; }) ? 'media' : 'baja');
-            const seasonDot = topSeason === 'alta' ? 'high-season' : (topSeason === 'media' ? 'weekend' : 'normal-season');
-            document.getElementById('resultSeason').innerHTML =
-                '<span class="indicator ' + seasonDot + '"></span>Temporada ' + SEASON_NAME[topSeason];
-            
-            const avgPricePerNight = Math.round((q.subtotal - q.discount) / q.nights.length);
-            document.getElementById('resultPricePerNight').textContent = formatter.format(avgPricePerNight);
-            document.getElementById('resultExtraCost').textContent = formatter.format(q.lena);
-            
-            if (q.discount > 0) {
-                document.getElementById('discountLabel').textContent = q.discLabel + ':';
-                document.getElementById('resultDiscount').textContent = '−' + formatter.format(q.discount);
-                document.getElementById('rowDiscount').style.display = 'flex';
-            } else {
-                document.getElementById('rowDiscount').style.display = 'none';
-            }
-            
-            document.getElementById('resultTotal').textContent = formatter.format(q.total);
-            
-            // Mostrar desglose por noches si hay más de 1 noche
-            if (q.nights.length > 1) {
-                let breakdownHTML = '';
-                q.nights.forEach((night, index) => {
-                    const dateStr = night.date.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
-                    const dot = night.season === 'alta' ? 'high-season' : (night.season === 'media' ? 'weekend' : 'weekday');
-                    breakdownHTML += `
-                        <div class="d-flex justify-content-between mb-2 p-2 ${index % 2 === 0 ? 'bg-light' : ''} rounded">
-                            <div>
-                                ${dateStr} 
-                                <span class="indicator ${dot}"></span>
-                                <small>Temp. ${SEASON_NAME[night.season]}</small>
-                            </div>
-                            <div class="fw-semibold">${formatter.format(night.price)}</div>
-                        </div>
-                    `;
-                });
-                
-                document.getElementById('nightDetails').innerHTML = breakdownHTML;
-                document.getElementById('nightBreakdown').style.display = 'block';
-            }
-            
-            document.getElementById('resultContainer').style.display = 'block';
-            setTimeout(() => {
-                document.getElementById('resultContainer').classList.add('show');
-            }, 10);
-        }
-        
-        function getDayName(dayIndex) {
-            const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-            return days[dayIndex];
-        }
-        
-        function showError(message) {
-            const errorDiv = document.getElementById('errorMessage');
-            errorDiv.textContent = message;
-            errorDiv.classList.add('show');
-        }
     </script>
 
 </body>
