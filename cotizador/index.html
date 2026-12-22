@@ -169,6 +169,8 @@
       }
       .field input:focus, .field select:focus { outline: 2px solid var(--pine); outline-offset: 1px; border-color: var(--pine); }
       .field .hint { font-size: .8rem; color: var(--ink-soft); margin-top: 5px; }
+      .req { color: var(--alta); font-weight: 800; }
+      .field input.field-error { border-color: var(--alta); outline: 2px solid var(--alta); outline-offset: 1px; }
 
       /* Extras */
       .extra-row {
@@ -329,14 +331,15 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
         <span class="step-label">Tus datos</span>
         <div class="fields-stack">
           <div class="field">
-            <label for="guest-name">Nombre</label>
-            <input id="guest-name" type="text" autocomplete="name" placeholder="Tu nombre" />
+            <label for="guest-name">Nombre <span class="req" aria-hidden="true">*</span></label>
+            <input id="guest-name" type="text" autocomplete="name" placeholder="Tu nombre" required aria-required="true" />
           </div>
           <div class="field">
-            <label for="guest-phone">Teléfono celular</label>
-            <input id="guest-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 0000 0000" />
+            <label for="guest-phone">Teléfono celular <span class="req" aria-hidden="true">*</span></label>
+            <input id="guest-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 0000 0000" required aria-required="true" />
           </div>
         </div>
+        <div class="alert error" id="alert-guest" role="alert"></div>
       </section>
       <div class="grid">
         <!-- ============ FORM ============ -->
@@ -616,6 +619,7 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
       var els = {
         guestName: document.getElementById("guest-name"),
         guestPhone: document.getElementById("guest-phone"),
+        alertGuest: document.getElementById("alert-guest"),
         people: document.getElementById("people"),
         peopleHint: document.getElementById("people-hint"),
         checkin: document.getElementById("checkin"),
@@ -682,6 +686,42 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
 
       function showAlert(el, html) { el.innerHTML = html; el.classList.add("show"); }
       function hideAlert(el) { el.innerHTML = ""; el.classList.remove("show"); }
+
+      function validateGuestData() {
+        var nameMissing = !els.guestName.value.trim();
+        var phoneMissing = !els.guestPhone.value.trim();
+        els.guestName.classList.toggle("field-error", nameMissing);
+        els.guestPhone.classList.toggle("field-error", phoneMissing);
+        els.guestName.setAttribute("aria-invalid", nameMissing ? "true" : "false");
+        els.guestPhone.setAttribute("aria-invalid", phoneMissing ? "true" : "false");
+        if (!nameMissing && !phoneMissing) {
+          hideAlert(els.alertGuest);
+          return true;
+        }
+        var msg;
+        if (nameMissing && phoneMissing) {
+          msg = "Para continuar, llena tu <b>nombre</b> y tu <b>teléfono celular</b>: son obligatorios.";
+        } else if (nameMissing) {
+          msg = "Para continuar, llena tu <b>nombre</b>: es obligatorio.";
+        } else {
+          msg = "Para continuar, llena tu <b>teléfono celular</b>: es obligatorio.";
+        }
+        showAlert(els.alertGuest, msg);
+        var firstMissing = nameMissing ? els.guestName : els.guestPhone;
+        if (firstMissing.scrollIntoView) {
+          try { firstMissing.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          catch (e) { firstMissing.scrollIntoView(); }
+        }
+        try { firstMissing.focus({ preventScroll: true }); } catch (e) { firstMissing.focus(); }
+        return false;
+      }
+      function clearGuestError() {
+        var nameMissing = !els.guestName.value.trim();
+        var phoneMissing = !els.guestPhone.value.trim();
+        if (!nameMissing) { els.guestName.classList.remove("field-error"); els.guestName.setAttribute("aria-invalid", "false"); }
+        if (!phoneMissing) { els.guestPhone.classList.remove("field-error"); els.guestPhone.setAttribute("aria-invalid", "false"); }
+        if (!nameMissing && !phoneMissing) hideAlert(els.alertGuest);
+      }
 
       /* ================= Calendario visual de disponibilidad ================= */
       function renderCalendar() {
@@ -927,8 +967,8 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
       /* ================= Eventos ================= */
       var radios = document.querySelectorAll('input[name="unit"]');
       for (var i = 0; i < radios.length; i++) radios[i].addEventListener("change", calculate);
-      els.guestName.addEventListener("input", calculate);
-      els.guestPhone.addEventListener("input", calculate);
+      els.guestName.addEventListener("input", function () { clearGuestError(); calculate(); });
+      els.guestPhone.addEventListener("input", function () { clearGuestError(); calculate(); });
       els.people.addEventListener("change", calculate);
       els.checkin.addEventListener("change", function () {
         if (els.checkin.value) {
@@ -984,7 +1024,12 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
         if (radio) { radio.checked = true; calculate(); }
       });
 
+      els.btnWa.addEventListener("click", function (ev) {
+        if (!validateGuestData()) { ev.preventDefault(); return; }
+      });
+
       els.btnCopy.addEventListener("click", function () {
+        if (!validateGuestData()) return;
         if (!lastQuoteText) return;
         function done() { els.copiedNote.textContent = "¡Cotización copiada! Ya puedes pegarla donde quieras."; }
         if (navigator.clipboard && navigator.clipboard.writeText) {
