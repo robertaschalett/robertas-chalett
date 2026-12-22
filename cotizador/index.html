@@ -323,7 +323,22 @@
       footer b { color: var(--ink); }
       .empty-result { color: var(--ink-soft); font-size: .95rem; }
     </style>
-  </head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="tema-roberta">
+/* Tema visual de la página de Roberta: verde #7AB730, oscuro #212121, tipografía Poppins.
+   Se aplica SOLO a la copia del cotizador publicada en GitHub (la que va incrustada en package.html). */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f2f6ec; --ink:#212121; --ink-soft:#5c6656;
+  --line:#dde5d2; --pine:#7AB730; --pine-dark:#679c28; --wood:#8a6d3b; --wood-soft:#f3ecd9;
+  --accent:#212121; --on-pine:#ffffff; --baja:#679c28; --baja-bg:#eef6e3; --media:#a86a12; --media-bg:#f8ecd2;
+  --alta:#b03a2e; --alta-bg:#f9e3df; --warn-bg:#fdf3e0; --warn-line:#d9a441; --warn-ink:#7a5410;
+}
+body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Poppins",sans-serif}
+.hero{background:#212121}
+.unit.sel{background:var(--baja-bg);border-color:var(--pine)}
+</style>
+</head>
   <body>
     <div class="wrap">
       <header class="hero">
