@@ -348,9 +348,9 @@ document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.
             <input id="guest-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 0000 0000" required aria-required="true" />
           </div>
           <div class="field">
-            <label for="guest-coupon">¿Tienes un cupón?</label>
-            <input id="guest-coupon" type="text" autocomplete="off" autocapitalize="characters" placeholder="Escribe tu código (opcional)" />
-            <div class="hint">Opcional. Si tu cupón aplica a tus fechas, el descuento aparece en tu cotización.</div>
+            <label for="guest-coupon">¿Tienes una clave de descuento?</label>
+            <input id="guest-coupon" type="text" autocomplete="off" autocapitalize="characters" placeholder="Escribe tu clave (opcional)" />
+            <div class="hint">Opcional. Si tu clave aplica a tus fechas, el descuento aparece en tu cotización.</div>
           </div>
         </div>
         <div class="alert warn" id="alert-coupon" role="alert"></div>
@@ -883,7 +883,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.
           if (foundCoupon && couponApplies(foundCoupon, nights)) {
             couponApplied = foundCoupon;
           } else {
-            showAlert(els.alertCoupon, "Ese cupón no aplica para estas fechas. Tu cotización se calculó sin el descuento del cupón.");
+            showAlert(els.alertCoupon, "Esa clave no aplica para estas fechas. Tu cotización se calculó sin el descuento de la clave.");
           }
         }
 
@@ -948,7 +948,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.
         var discLabel = "";
         if (discRate > 0) {
           if (couponWins) {
-            discLabel = "Cupón " + couponApplied.code + " (−" + Math.round(couponApplied.rate * 100) + " %)";
+            discLabel = "Clave " + couponApplied.code + " (−" + Math.round(couponApplied.rate * 100) + " %)";
           } else {
             discLabel = discStay >= discEarly
               ? "Descuento por estancia de 4+ noches en temporada baja (−10 %)"
@@ -1021,7 +1021,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.
         lines.push("Subtotal: " + money(subtotal));
         if (discount > 0) {
           if (couponWins) {
-            lines.push("Cupón aplicado: " + couponApplied.code + " (−" + Math.round(couponApplied.rate * 100) + " %): −" + money(discount));
+            lines.push("Clave aplicada: " + couponApplied.code + " (−" + Math.round(couponApplied.rate * 100) + " %): −" + money(discount));
           } else {
             lines.push(discLabel.replace(" (−", " (-") + ": −" + money(discount));
           }
