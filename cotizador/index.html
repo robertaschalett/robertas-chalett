@@ -307,7 +307,7 @@
       footer b { color: var(--ink); }
       .empty-result { color: var(--ink-soft); font-size: .95rem; }
     </style>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style id="tema-roberta">
 /* Tema visual de la página de Roberta: verde #7AB730, oscuro #212121, tipografía Poppins.
    Se aplica SOLO a la copia del cotizador publicada en GitHub (la que va incrustada en package.html). */
@@ -323,7 +323,16 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
 .cal-wrap{border:0;border-radius:0;padding:0}
 .unit.sel{background:var(--baja-bg);border-color:var(--pine)}
 </style>
-</head>
+
+<style>
+.volver-wix{display:block;padding:10px 16px;font-family:"Poppins",system-ui,sans-serif;font-size:14px;font-weight:600;color:#212121;text-decoration:none;background:#f2f6ec;border-bottom:1px solid #dde5d2}
+.volver-wix:hover{color:#679c28}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.top)return;if(document.querySelector('.volver-wix'))return;var a=document.createElement('a');a.className='volver-wix';a.href='https://www.robertaschalett.com';a.textContent='\u2190 Volver a robertaschalett.com';document.body.insertBefore(a,document.body.firstChild);});
+</script>
+
+  </head>
   <body>
     <div class="wrap">
       <h1 class="page-title">Cotiza tu estancia en Roberta's Chalett</h1>
@@ -338,7 +347,13 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
             <label for="guest-phone">Teléfono celular <span class="req" aria-hidden="true">*</span></label>
             <input id="guest-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="55 0000 0000" required aria-required="true" />
           </div>
+          <div class="field">
+            <label for="guest-coupon">¿Tienes un cupón?</label>
+            <input id="guest-coupon" type="text" autocomplete="off" autocapitalize="characters" placeholder="Escribe tu código (opcional)" />
+            <div class="hint">Opcional. Si tu cupón aplica a tus fechas, el descuento aparece en tu cotización.</div>
+          </div>
         </div>
+        <div class="alert warn" id="alert-coupon" role="alert"></div>
         <div class="alert error" id="alert-guest" role="alert"></div>
       </section>
       <div class="grid">
@@ -522,6 +537,36 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
         });
       }
 
+      /* ============ Cupones de descuento (configurables) ============
+         rate: fracción de descuento sobre el subtotal de hospedaje.
+         quoteBy: último día (fecha local del visitante) para cotizar con el cupón.
+         nights: lista exacta de noches (fecha de la noche) en las que aplica;
+         TODAS las noches de la estancia deben estar en la lista.
+         No acumulable: si el cupón aplica, se usa el descuento mayor entre
+         el cupón y los descuentos automáticos, nunca la suma. */
+      var COUPONS = [
+        {
+          code: "REGRESO15",
+          rate: 0.15,
+          quoteBy: "2027-01-21",
+          nights: [
+            "2027-01-03", "2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07",
+            "2027-01-10", "2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14",
+            "2027-01-17", "2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21"
+          ]
+        }
+      ];
+      function findCoupon(code) {
+        for (var i = 0; i < COUPONS.length; i++) {
+          if (COUPONS[i].code === code) return COUPONS[i];
+        }
+        return null;
+      }
+      function couponApplies(coupon, nights) {
+        if (toISO(todayLocal()) > coupon.quoteBy) return false;
+        return nights.every(function (x) { return coupon.nights.indexOf(x.iso) >= 0; });
+      }
+
       /* ============ Ocupación (rangos llegada → salida; la noche de salida queda libre) ============
          Actualizada al 22 de diciembre de 2026, sin nombres de huéspedes. */
       var OCCUPIED_RANGES = {
@@ -619,6 +664,8 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
       var els = {
         guestName: document.getElementById("guest-name"),
         guestPhone: document.getElementById("guest-phone"),
+        guestCoupon: document.getElementById("guest-coupon"),
+        alertCoupon: document.getElementById("alert-coupon"),
         alertGuest: document.getElementById("alert-guest"),
         people: document.getElementById("people"),
         peopleHint: document.getElementById("people-hint"),
@@ -772,7 +819,7 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
       /* ================= Cálculo ================= */
       function calculate() {
         markSelectedUnit();
-        hideAlert(els.alertCapacity); hideAlert(els.alertMin); hideAlert(els.alertDates); hideAlert(els.alertOccupied);
+        hideAlert(els.alertCapacity); hideAlert(els.alertMin); hideAlert(els.alertDates); hideAlert(els.alertOccupied); hideAlert(els.alertCoupon);
         els.copiedNote.textContent = "";
         renderCalendar();
 
@@ -827,6 +874,19 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
         if (dateError) showAlert(els.alertDates, dateError);
         els.nightsCount.value = nights.length ? (nights.length + (nights.length === 1 ? " noche" : " noches")) : "—";
 
+        /* --- Cupón: se valida contra las noches elegidas. Si no aplica,
+               se avisa y la cotización sigue sin él (no bloquea nada). --- */
+        var couponApplied = null;
+        var couponCode = els.guestCoupon.value.trim().toUpperCase();
+        if (couponCode && !dateError && nights.length > 0) {
+          var foundCoupon = findCoupon(couponCode);
+          if (foundCoupon && couponApplies(foundCoupon, nights)) {
+            couponApplied = foundCoupon;
+          } else {
+            showAlert(els.alertCoupon, "Ese cupón no aplica para estas fechas. Tu cotización se calculó sin el descuento del cupón.");
+          }
+        }
+
         /* --- Disponibilidad: ninguna noche del rango puede estar ocupada --- */
         var occupiedError = false;
         if (!dateError && nights.length > 0) {
@@ -880,12 +940,20 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
 
         var discStay = (nights.length >= 4 && allBaja) ? 0.10 : 0;
         var discEarly = (daysAhead >= 60 && !hasAlta) ? 0.05 : 0;
-        var discRate = Math.max(discStay, discEarly);
+        var autoRate = Math.max(discStay, discEarly);
+        /* No acumulable: gana el descuento mayor entre el automático y el cupón */
+        var couponRate = couponApplied ? couponApplied.rate : 0;
+        var couponWins = !!couponApplied && couponRate >= autoRate;
+        var discRate = Math.max(autoRate, couponRate);
         var discLabel = "";
         if (discRate > 0) {
-          discLabel = discStay >= discEarly
-            ? "Descuento por estancia de 4+ noches en temporada baja (−10 %)"
-            : "Descuento por reserva anticipada, 60+ días (−5 %)";
+          if (couponWins) {
+            discLabel = "Cupón " + couponApplied.code + " (−" + Math.round(couponApplied.rate * 100) + " %)";
+          } else {
+            discLabel = discStay >= discEarly
+              ? "Descuento por estancia de 4+ noches en temporada baja (−10 %)"
+              : "Descuento por reserva anticipada, 60+ días (−5 %)";
+          }
         }
         var discount = Math.round(subtotal * discRate);
         var extrasTotal = lena * LENA_PRICE;
@@ -951,7 +1019,13 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
         });
         lines.push("");
         lines.push("Subtotal: " + money(subtotal));
-        if (discount > 0) lines.push(discLabel.replace(" (−", " (-") + ": −" + money(discount));
+        if (discount > 0) {
+          if (couponWins) {
+            lines.push("Cupón aplicado: " + couponApplied.code + " (−" + Math.round(couponApplied.rate * 100) + " %): −" + money(discount));
+          } else {
+            lines.push(discLabel.replace(" (−", " (-") + ": −" + money(discount));
+          }
+        }
         if (lena > 0) lines.push("Leña × " + lena + ": " + money(lena * LENA_PRICE));
         lines.push("TOTAL (directo): " + money(total));
         lines.push("Por Airbnb sería aprox. " + money(airbnbTotal) + " — directo me ahorro " + money(saving) + ".");
@@ -969,6 +1043,7 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
       for (var i = 0; i < radios.length; i++) radios[i].addEventListener("change", calculate);
       els.guestName.addEventListener("input", function () { clearGuestError(); calculate(); });
       els.guestPhone.addEventListener("input", function () { clearGuestError(); calculate(); });
+      els.guestCoupon.addEventListener("input", calculate);
       els.people.addEventListener("change", calculate);
       els.checkin.addEventListener("change", function () {
         if (els.checkin.value) {
@@ -1057,13 +1132,5 @@ h1,h2,h3{font-family:"Poppins",sans-serif}
 
       calculate();
     </script>
-  
-<style>
-.volver-wix{display:block;padding:10px 16px;font-family:"Poppins",system-ui,sans-serif;font-size:14px;font-weight:600;color:#212121;text-decoration:none;background:#f2f6ec;border-bottom:1px solid #dde5d2}
-.volver-wix:hover{color:#679c28}
-</style>
-<script>
-document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.top)return;if(document.querySelector('.volver-wix'))return;var a=document.createElement('a');a.className='volver-wix';a.href='https://www.robertaschalett.com';a.textContent='\u2190 Volver a robertaschalett.com';document.body.insertBefore(a,document.body.firstChild);});
-</script>
-</body>
+  </body>
 </html>
