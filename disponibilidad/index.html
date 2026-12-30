@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.
 
       <section class="confirm-note">
         <h2>La disponibilidad se confirma con Roberto</h2>
-        <p>Este calendario muestra las noches ocupadas al <strong>28 de diciembre de 2026</strong>. Puede cambiar si entra una reserva nueva, así que antes de apartar tus fechas confírmalas con Roberto por WhatsApp.</p>
+        <p>Este calendario muestra las noches ocupadas al <strong>30 de diciembre de 2026</strong>. Puede cambiar si entra una reserva nueva, así que antes de apartar tus fechas confírmalas con Roberto por WhatsApp.</p>
         <p>Si tus fechas aparecen libres, mándale un mensaje y él te confirma la reserva directamente.</p>
       </section>
     </main>
@@ -498,10 +498,11 @@ document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.
     </div>
 
     <script>
-      // Noches ocupadas verificadas el 22 de diciembre de 2026 en los feeds
-      // iCal de Airbnb de Roberto: se agrega el rango 3 al 5 de enero de
-      // 2027 al Chalett. La Suite no cambia. Cada rango es
-      // [llegada, salida): la noche de salida queda libre.
+      // Noches ocupadas verificadas el 30 de diciembre de 2026 en los feeds
+      // iCal de Airbnb de Roberto: en la Suite, una reservación directa se
+      // movió un día antes (30 de diciembre a 1 de enero) y se agrega el
+      // bloqueo del 2 al 4 de enero de 2027. El Chalett no cambia.
+      // Cada rango es [llegada, salida): la noche de salida queda libre.
       var UNITS = {
         chalett: {
           name: "Roberta's Chalett",
@@ -525,7 +526,8 @@ document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.
             ["2026-12-19", "2026-12-21"],
             ["2026-12-21", "2026-12-28"],
             ["2026-12-28", "2026-12-30"],
-            ["2026-12-31", "2027-01-02"]
+            ["2026-12-30", "2027-01-01"],
+            ["2027-01-02", "2027-01-04"]
           ]
         }
       };
@@ -541,7 +543,7 @@ document.addEventListener('DOMContentLoaded',function(){if(window.self!==window.
       var DAY_NAMES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
       var WA_NUMBER = "https://wa.me/525559024785";
       // "Hoy" según la fecha de actualización del calendario.
-      var TODAY = "2026-12-22";
+      var TODAY = "2026-12-30";
 
       var state = { unit: "chalett", arrival: null, departure: null };
 
